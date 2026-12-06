@@ -6,9 +6,9 @@ English | [简体中文](README.zh.md) | [Русский](README.ru.md)
 
 Follow the math while your model is still writing. From a single fraction to a full derivation, read typeset equations right in your chat.
 
-![Typeset equations in DSH Web while the reply is still streaming](assets/latex-live.png)
+<img src="assets/latex-live.png">
 
-[Watch the 14-second demo](https://github.com/paranoidPhantom/dsh-latex-live/blob/HEAD/demo.mp4)
+https://github.com/user-attachments/assets/7e6cf016-a73d-4c7e-9881-a903ec660bd1
 
 ## Install
 
