@@ -16,12 +16,12 @@ export function splitMath(source) {
   return { body: text, closed: true };
 }
 
-function render(tex) {
+function render(tex, displayMode) {
   if (!tex || tex.length > 12_000) return null;
   try {
     let blocked = false;
     const html = katex.renderToString(tex, {
-      displayMode: true,
+      displayMode,
       output: 'mathml',
       throwOnError: true,
       strict: 'ignore',
@@ -41,7 +41,7 @@ function render(tex) {
 
 // Keep the longest renderable prefix, without putting any unfinished source
 // or placeholder node into the MathML (including its TeX annotation).
-function renderFragments(body) {
+function renderFragments(body, displayMode) {
   const tokens = [...body.matchAll(/\\(?:begin|end)\{[A-Za-z*]+\}|\\(?:[A-Za-z]+|[\s\S])|%[^\n]*|[^\s]/gu)];
   const candidates = [];
   const open = [];
@@ -78,18 +78,18 @@ function renderFragments(body) {
   for (const { end, close } of candidates.slice(-20).reverse()) {
     const prefix = body.slice(0, end);
     // A newline also ends a trailing TeX comment before synthetic closers.
-    const html = render(close ? `${prefix}\n${close}` : prefix);
+    const html = render(close ? `${prefix}\n${close}` : prefix, displayMode);
     if (html) return html;
   }
   return null;
 }
 
-export function makePreview(source, streaming) {
+export function makePreview(source, streaming, displayMode = true) {
   const { body, closed } = splitMath(source);
-  const html = closed || streaming ? render(body) : null;
+  const html = closed || streaming ? render(body, displayMode) : null;
   if (html) return { html, source, pending: false };
   if (streaming && body && body.length <= 12_000) {
-    const fragments = renderFragments(body);
+    const fragments = renderFragments(body, displayMode);
     if (fragments) return { html: fragments, source, pending: false };
   }
   return { html: null, source, pending: streaming };

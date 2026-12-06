@@ -6,9 +6,9 @@
 
 模型还在输出，你就能跟上推导过程。从一个分式到完整的数学推导，公式直接在对话中实时呈现。
 
-![DSH 网页端实时渲染数学公式](assets/latex-live.png)
+<img src="assets/latex-live.png">
 
-[观看 14 秒演示](https://github.com/paranoidPhantom/dsh-latex-live/blob/HEAD/demo.mp4)
+https://github.com/user-attachments/assets/7e6cf016-a73d-4c7e-9881-a903ec660bd1
 
 ## 安装
 
@@ -38,7 +38,7 @@ dsh plugin --profile web add dsh-latex-live
 ```
 ````
 
-插件实时渲染代码块中的数学公式，不修改对话记录。代码块之外的公式不受影响。
+普通回复不需要代码块：`\(x^2\)` 和 `$x^2$` 实时显示为行内公式，`\[x^2\]` 和 `$$x^2$$` 显示为独立公式。像 `$2` 这样的价格保留原样；像 `$2x$` 这样以数字开头的公式在收到结尾的 `$` 后才渲染。对话记录不会改变。
 
 ## 从源码构建
 

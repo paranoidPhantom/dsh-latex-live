@@ -1,6 +1,6 @@
 {
   "name": "dsh-latex-live",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Stunning LaTeX in DeepSeek Harness, before the reply finishes.",
   "repository": {
     "type": "git",

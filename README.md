@@ -38,7 +38,7 @@ Ask your model for a step-by-step derivation of the sum of squares, with each eq
 ```
 ````
 
-The plugin renders fenced math without changing the transcript. Math outside code fences is unchanged.
+No fence needed in ordinary replies: `\(x^2\)` and `$x^2$` render inline; `\[x^2\]` and `$$x^2$$` render as display math. A price like `$2` stays literal. A digit-leading formula like `$2x$` renders when its closing `$` arrives. The transcript is unchanged.
 
 ## Build from source
 

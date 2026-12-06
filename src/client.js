@@ -1,5 +1,6 @@
 import { makePreview } from './preview.js';
 import { revealMath } from './reveal.js';
+import { installMarkdown } from './markdown.js';
 
 const slot = 'conversation.chat.markdown.fence';
 const css = `
@@ -58,6 +59,7 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots'],
       apply(ctx) {
+        ctx.effect(() => installMarkdown(require('@deepseek-ai/dsh-client-ui-primitives').MarkdownText, require('react')));
         ctx.effect(() => {
           const style = document.createElement('style');
           style.textContent = css;
