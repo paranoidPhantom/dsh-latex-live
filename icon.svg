@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <path d="M23 9H10l7.9 9L10 27h13" stroke="url(#sum)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 12h2m-1 4h3" stroke="#649cf0" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>
+  <defs><linearGradient id="sum" x1="10" y1="9" x2="24" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#45baae"/><stop offset="1" stop-color="#536eee"/></linearGradient></defs>
+</svg>
