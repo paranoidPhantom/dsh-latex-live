@@ -26,7 +26,7 @@ dsh plugin --profile web add dsh-latex-live
 
 Restart `dsh web` if necessary. For a custom profile, replace `web` with its name. Use the in-app installation for Desktop.
 
-Requires DSH `0.2.2-rc.5`. The package is prebuilt; no build scripts need to run during installation.
+Requires DSH `0.3.0-rc.4`. The package is prebuilt; no build scripts need to run during installation.
 
 ## Try it
 
